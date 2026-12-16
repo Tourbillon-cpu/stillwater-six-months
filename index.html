@@ -4,32 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eae9e1">
-  <meta name="description" content="止水·六个月：一条线是母亲写下的六十年剧本，一条线是病房里的六个月。按住，握住他的手。根据张冉《止水》与期中鉴赏创作的互动阅读作品。">
+  <meta name="description" content="止水·六个月：母亲给十七岁的儿子写好了往后六十年的剧本，现实里只有病房的六个月。按住，握住他的手。根据张冉《止水》与期中鉴赏改编的互动阅读作品。">
   <title>止水·六个月</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <section id="entry" class="entry" aria-labelledby="title">
-    <header class="entry-header"><span class="brand">止水 <i>／</i> STILL WATER</span><span class="edition">一部需要你在场的作品</span></header>
+    <header class="entry-header">
+      <span class="brand"><svg class="seal" viewBox="0 0 42 32" fill="none" stroke="currentColor" aria-hidden="true"><ellipse cx="21" cy="21" rx="20" ry="7"/><ellipse cx="21" cy="20" rx="12" ry="4"/><path d="M21 19V2"/><circle cx="21" cy="3" r="2" fill="currentColor"/></svg>止水 <i>/</i> STILL WATER</span>
+      <span class="edition"><span class="wide">左栏是儿子的记忆　右栏是病房里的母亲</span><span class="narrow">上栏是记忆　下栏是病房</span></span>
+    </header>
     <main class="entry-main">
       <div class="introduction">
-        <p class="eyebrow">互动阅读 · 张冉《止水》</p>
+        <p class="eyebrow">互动阅读　/　张冉《止水》</p>
         <h1 id="title">止水<span class="title-dot">·</span><span class="subtitle">六个月</span></h1>
-        <p class="opening">有些平静，<br>需要一个人一直握着。</p>
-        <div class="premise" aria-label="前情">
-          <p class="premise-label">前情</p>
-          <p>他十七岁。渐冻症（ALS）把他的身体一点一点冻住，只有大脑始终清醒。</p>
-          <p>母亲是一位编剧。她为他写好了从十七岁到七十七岁的剧本，交给 SWAILS 的「止水」程序：<strong>现实六个月，换他记忆里的六十年</strong>。</p>
-          <p>同意书的特别风险提示写着：<strong>92.1%</strong> 的受试者在程序结束后进入脑死亡。</p>
-          <p>她签下了同意书。现在，请你坐在她的位置上。</p>
+        <div class="print">
+          <canvas id="etching" width="1200" height="340" aria-hidden="true"></canvas>
+          <p>水面没有一丝波纹。<br>水下每秒抵消五百次。</p>
         </div>
-        <p class="duration">约 2 分钟体验 <span>／</span> 其中 60 秒，需要你按住</p>
+        <div class="premise">
+          <p class="premise-label">读前说明</p>
+          <p>十二岁那年，他接连打碎了两个杯子。母亲拉着他去医院，查出来是渐冻症（ALS）。</p>
+          <p>如今他十七岁了。他不想插管，想趁自己还能说话，自己做一回决定。</p>
+          <p>母亲是个编剧。她找到一家叫 SWAILS 的公司，把儿子往后的日子写成剧本，交给「止水」程序。<strong>现实里过六个月，他会在记忆里过完六十年。</strong></p>
+          <p>他还躺在病床上。母亲有六个月的时间陪他。</p>
+        </div>
+        <details id="intro-guide">
+          <summary>第一次读《止水》？</summary>
+          <p>签名时，你坐在母亲的位置上。进了水面，剧本里的“你”指儿子，病房里说“我”的是母亲。</p>
+          <p>儿子会把剧本里的事当成亲身经历，连病好起来也在剧本里。母亲看不见他的记忆，只能看着时间猜他走到了哪儿。</p>
+          <p>按住水面，替她握着儿子的手。松手就能停下来读。右上角的「原文导读」会跟着故事翻页。</p>
+        </details>
+        <p class="duration">累计按住 60 秒 <span>／</span> 随时可以松手停读</p>
       </div>
       <form id="consent-form" class="consent">
         <div class="document-top"><span>SWAILS</span><span>知情同意书 / 摘录</span></div>
         <h2>开始之前，请逐条确认。</h2>
-        <p class="document-note">你即将以母亲的身份，作出这个决定。</p>
+        <p class="document-note">请替母亲读完这三条，再签下两个人的名字。</p>
         <ol class="clauses">
           <li><span class="clause-number">01</span><p>StillWater 止水记忆程序浸染，<br><strong>尚未通过医疗伦理委员会论证。</strong></p><button class="confirm" type="button" aria-pressed="false" aria-label="确认第一条：尚未通过医疗伦理委员会论证">确认<span aria-hidden="true">＋</span></button></li>
           <li><span class="clause-number">02</span><p>浸染时长 <strong>720 个月</strong>，时间减速比 <strong>120:1</strong>，现实操作 <strong>6 个月</strong>。<br><strong>现实六个月，换他记忆里的六十年。</strong></p><button class="confirm" type="button" disabled aria-pressed="false" aria-label="确认第二条：现实六个月换他记忆里的六十年">确认<span aria-hidden="true">＋</span></button></li>
@@ -39,90 +51,82 @@
           <legend>在文本框里，签下他和我的名字。</legend>
           <div class="signature-fields"><label>他的名字<input id="son-name" name="son" autocomplete="off" placeholder="签在这里" maxlength="24" required></label><label>我的名字<input id="mother-name" name="mother" autocomplete="off" placeholder="签在这里" maxlength="24" required></label></div>
         </fieldset>
-        <p class="privacy">可以使用化名。名字只留在当前页面，关闭即消失。</p>
+        <p class="privacy">可以用化名。名字只留在这个页面里，关掉就没了。</p>
         <button id="enter" class="enter-button" type="submit" disabled><span>签字，进入水面</span><span aria-hidden="true">↗</span></button>
         <p id="form-status" class="form-status" role="status">等待确认 · 0 / 3</p>
       </form>
     </main>
-    <footer class="entry-footer"><span>据《止水》及期中鉴赏改编</span><span>文学虚构中的同意书 · 非真实医疗项目</span><span>请留出一小段不被打扰的时间</span></footer>
+    <footer class="entry-footer"><span>据《止水》及期中鉴赏改编</span><span>文学虚构中的同意书 · 非真实医疗项目</span><span>《科幻世界》　2024 年第 5 期</span></footer>
   </section>
 
-  <main id="experience" class="experience" hidden tabindex="-1" aria-label="止水体验。按住水面、按住按钮或空格键，握住他的手；松开暂停。左栏是她写下的你的一生，右栏是她所在的病房六个月。">
+  <main id="experience" hidden tabindex="-1" aria-label="按住水面或空格键，握住他的手。松开暂停。">
     <canvas id="water" aria-hidden="true"></canvas>
-    <div class="water-vignette" aria-hidden="true"></div>
-
     <header class="water-header">
-      <span class="brand">止水 <i>／</i> 六个月</span>
-      <div class="held-time"><span>你握着他的时间</span><strong><span id="elapsed">00.0</span><small> / 60 秒</small></strong></div>
+      <span class="brand"><svg class="seal" viewBox="0 0 42 32" fill="none" stroke="currentColor" aria-hidden="true"><ellipse cx="21" cy="21" rx="20" ry="7"/><ellipse cx="21" cy="20" rx="12" ry="4"/><path d="M21 19V2"/><circle cx="21" cy="3" r="2" fill="currentColor"/></svg>止水 <i>/</i> 六个月</span>
+      <span class="held-time"><span id="elapsed">00.0</span> / 60 秒</span>
+      <button id="guide-open" aria-haspopup="dialog"><svg width="20" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M11 4Q6 1 1 2v13q5-1 10 2 5-3 10-2V2Q16 1 11 4v13"/></svg>原文导读</button>
     </header>
-
-    <div id="panes" class="panes">
-      <section class="pane pane-left" aria-label="左栏：她写下的，你的一生">
-        <div class="pane-inner">
-          <header class="pane-head"><span class="pane-kicker">她写下的</span><i aria-hidden="true">/</i><span class="pane-title">你的一生</span></header>
-          <div class="figure figure-age"><span id="age">17</span><span class="figure-unit">岁</span></div>
-          <p class="pane-text" id="left-text"></p>
-          <p class="pane-detail" id="left-detail"></p>
-        </div>
-        <div class="ending-side ending-side-left" aria-hidden="true">
-          <p class="ending-eyebrow">第 180 天 · 77 岁</p>
-          <p class="ending-line">你在<em>她</em>的怀抱中，<br>慢慢、慢慢地闭上眼睛。</p>
-          <p class="ending-sub">平静得如同一方无波的水面。</p>
+    <div id="panes">
+      <section class="pane left">
+        <div class="inside">
+          <h2>儿子的记忆 <i>/</i> 你的一生</h2>
+          <div class="figure"><span id="age">17</span> 岁</div>
+          <div class="words"><p id="left-text"></p><small id="left-detail"></small></div>
         </div>
       </section>
-
-      <div class="divider" aria-hidden="true">
-        <span class="divider-line"></span>
-        <span class="divider-label"><span>病房 1 天 = 他的 4 个月</span><small id="ratio">第 0 天 ↔ 17 岁</small></span>
-      </div>
-
-      <section class="pane pane-right" aria-label="右栏：她所在的，病房六个月">
-        <div class="pane-inner">
-          <header class="pane-head"><span class="pane-kicker">她所在的</span><i aria-hidden="true">/</i><span class="pane-title">病房六个月</span></header>
-          <div class="figure figure-day"><span class="figure-word">第</span><span id="day">0</span><span class="figure-word">天</span><span class="figure-total">/ 180</span></div>
-          <p class="pane-text" id="right-text"></p>
-          <p class="pane-detail" id="right-detail"></p>
+      <section class="pane right">
+        <div class="inside">
+          <h2>病房 <i>/</i> 母亲的六个月</h2>
+          <div class="figure">第 <span id="day">0</span> 天</div>
+          <div class="words"><p id="right-text"></p><small id="right-detail"></small></div>
         </div>
-        <div class="ending-side ending-side-right" aria-hidden="true">
-          <p class="ending-eyebrow">第 180 天</p>
-          <p class="ending-line">你在<em>我</em>的怀抱中，<br>慢慢、慢慢地闭上眼睛。</p>
-          <p class="ending-sub">平静得如同一方无波的水面。</p>
-        </div>
-        <section id="ending-final" class="ending-final" hidden aria-labelledby="ending-title">
-          <div class="ending-final-inner">
-            <p class="eyebrow" style="--i:0">第 180 天 · 77 岁 · 人生已写完</p>
-            <p class="last-scene" style="--i:1">你在<em>我</em>的怀抱中，慢慢、慢慢地闭上眼睛。<span>平静得如同一方无波的水面。</span></p>
-            <blockquote class="last-note" style="--i:2">
-              <p>第 180 天，不知道你对这样的人生是否满意……我只想你当一个平平常常长大、恋爱、结婚、生子、工作、衰老的人。</p>
-              <p>一个你本该可以成为的人。</p>
-            </blockquote>
-            <div class="ending-rule" aria-hidden="true" style="--i:3"></div>
-            <h2 id="ending-title" tabindex="-1" style="--i:4">现在，你可以松手了。</h2>
-            <p class="exchange" style="--i:5">你握了六个月。<br class="mobile-break">他过了六十年。</p>
-            <p class="revelation" style="--i:6">那些以“你”开头的人生，都是母亲写下的剧本。<br>剧本里，是“她”送你走；病房里，是“我”握着你。</p>
-            <p id="signed" class="signed" style="--i:7"></p>
-            <div class="ending-actions" style="--i:8"><button id="read-script" type="button">翻开她的剧本 <span aria-hidden="true">↗</span></button><button id="restart" type="button">再陪他一次</button></div>
-          </div>
-        </section>
       </section>
+      <div class="divider" aria-hidden="true"><b></b></div>
     </div>
-
-    <div id="hold-area" class="hold-area">
-      <p id="hold-state" class="hold-state" role="status">按住，握住他的手。</p>
+    <div class="hold-area">
+      <p id="hold-state" role="status">按住水面，握住他的手。</p>
       <button id="hold" class="hold-button" type="button" aria-label="按住握住他的手，松开暂停。也可以按住空格或回车。"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 27V15a3 3 0 0 1 6 0v9m0-10V9a3 3 0 0 1 6 0v15m0-10a3 3 0 0 1 6 0v12m0-7a3 3 0 0 1 6 0v12c0 9-5 13-13 13-5 0-8-3-11-7L8 27c-2-3 2-6 4-3l3 3Z"/></svg></button>
-      <p class="hold-help">按住 <span>·</span> 两条线一起走 <span>·</span> 松开 <span>·</span> 一起停</p>
+      <p class="hold-help">松手停读　·　再按住继续</p>
     </div>
-    <footer id="water-footer" class="water-footer"><span id="cancellation">波纹正在回来</span><span class="keyboard-hint">鼠标 · 手指 · 空格 · 回车，按住即可</span><span class="time-note">一年一秒 · 60 秒 = 60 年</span></footer>
-    <div class="progress-track" aria-hidden="true"><div id="progress"></div></div>
+    <footer class="water-footer"><span id="cancellation">水面有波纹</span><span class="keys">也可以按住空格键</span><span>1 秒　/　1 年　/　病房 3 天</span></footer>
+    <div class="track"><div id="progress"></div></div>
+    <section id="pair" hidden>
+      <div class="voice wife"><small>记忆里　·　77 岁</small><p>你在<em>她</em>的怀抱中，<br>慢慢、慢慢地闭上眼睛，<br><span>平静得如同一方无波的水面。</span></p></div>
+      <div class="voice mother"><small>病房里　·　第 180 天</small><p>你在<em>我</em>的怀抱中，<br>慢慢、慢慢地闭上眼睛，<br><span>平静得如同一方无波的水面。</span></p></div>
+    </section>
+    <section id="final" hidden>
+      <div>
+        <p class="eyebrow">第 180 天　/　77 岁</p>
+        <h2 tabindex="-1" id="ending-title">现在，你可以松手了。</h2>
+        <p class="exchange">你握了六个月。他过了六十年。</p>
+        <blockquote>“不知道你对这样的人生是否满意，一路看来，或许显得平淡，可我编不出更好的剧本了。”</blockquote>
+        <p id="signed"></p>
+        <div class="actions"><button id="summary">故事梗概</button><button id="script">完整剧本</button><button id="restart">再陪他一次</button></div>
+      </div>
+    </section>
   </main>
 
-  <dialog id="script-dialog" aria-labelledby="script-title">
-    <div class="dialog-header"><span class="eyebrow">水面之下</span><button id="close-script" type="button" aria-label="关闭剧本">关闭 ×</button></div>
-    <h2 id="script-title">每一个“你”，<br>后面都有一个“我”。</h2>
-    <p class="script-intro">左栏是她写下的剧本，右栏是她在病房里写下的批注。<br>你刚刚握着手走过的，是她替他写下的一生；而写下这些的人，一直坐在病床旁。</p>
-    <ol id="script-list" class="script-list"></ol>
-    <div class="author-note"><h3>关于这池水</h3><p>“止水”是小说里的动态雕塑：每秒 500 次超声波抵消波纹，水面才平静如镜。它也是一个母亲的平静——不是没有情绪，而是不断把情绪按回去。这一版把这份平静拆成两条线：左栏是她写下的剧本，右栏是她坐在病床边写下的批注。</p><p>左栏的宽度是“他剩下的余生”，右栏的宽度是“她已经陪他的时间”。按住 60 秒，从第 0 天走到第 180 天：右栏从暗到亮、从窄到宽，左栏则一点点让位。松手，两栏一起停在原处，水面的波纹回来。结尾那两句只差一个字：剧本里是“她”，病房里是“我”。</p><p>原作：张冉《止水》，《科幻世界》2024 年第 5 期。左栏人生场景据原文第 3–19 节改写；右栏批注主要取自原文第 21 节，第 0、129、150、177 天为补写；第 22、23 节“她／我”的一字之差保留在结尾。第 97 天批注里“我也会离开你”是母亲写下的自己的死，而在病房里，她一步也没有离开。体验中累计按住 60 秒，对应虚拟人生的 60 年与病房里的 6 个月；“每秒 500 次抵消”是原作意象的视觉转译，并非网页的物理运算频率。</p></div>
+  <dialog id="reader" aria-labelledby="reader-title">
+    <header><h2 id="reader-title">原文导读</h2><button id="close" autofocus>关闭　×</button></header>
+    <nav id="tabs" aria-label="导读栏目">
+      <button>此刻</button><button>人物</button><button>时间对照</button><button>原文索引</button>
+    </nav>
+    <div id="pages" tabindex="0"></div>
+    <footer id="reader-foot">已停在这里，关上后再按住继续。</footer>
   </dialog>
-  <noscript><p class="noscript">这份互动作品需要 JavaScript。请在浏览器中启用 JavaScript 后重新打开。</p></noscript>
+  <template id="synopsis">
+    <article>
+      <small>张冉《止水》　/　第 1 至 24 节 · 改写</small>
+      <p>十二岁那年，他在饮水机前摔碎了杯子。母亲以为他打球抻了手，直到两天后又碎了一只。去医院一查，是渐冻症。回家路上，儿子忽然说想吃螃蟹。</p>
+      <p>十七岁，他疼得受不了，跟母亲说不想插管。母亲在病友群里读到一篇介绍 SWAILS 的文章。她问儿子，愿不愿意跟她去做个手术。他点了点头。</p>
+      <p>母亲在合同里签下两个人的名字。她是编剧，给儿子写了六十年的日子。程序启动前，他还跟妈妈约好，等治好了，去吃螃蟹。</p>
+      <p>在记忆里，他果然好了。后来他在博洛尼亚爱上一个短发姑娘，和她有了三个孩子。下雪那天，妻子撑着伞，陪他送走母亲。病房里，母亲还握着他的手，猜他走到了哪儿。</p>
+      <p>六个月过去，七十七岁的他在妻子怀里闭上眼睛。病床上，十七岁的他在母亲怀里闭上眼睛。</p>
+      <p>他刚出生时，母亲抱着他许过一个愿。到这里，她又说了一遍。</p>
+      <blockquote>“希望你永远平凡、健康、勇敢而自豪。<br>希望你是我一生遇见过的最好的男人。”</blockquote>
+      <small>原文第 24 节节选</small>
+    </article>
+  </template>
+  <noscript>请启用 JavaScript 后打开这份作品。</noscript>
 </body>
 </html>
