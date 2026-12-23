@@ -1,12 +1,12 @@
 在线预览：https://tourbillon-cpu.github.io/stillwater-six-months/
 
-# 止水·六个月　v3
+# 止水·六个月　v3.2
 
 据张冉《止水》（《科幻世界》2024 年第 5 期）和期中鉴赏改编的互动阅读作品。
 
 ## 打开
 
-在 Windows 或 Mac 上把同一目录里的 `index.html`、`style.css`、`app.js` 下载到本地，用浏览器打开 `index.html`。从 OneDrive 同步时请等三个文件都下载完成。无需安装、构建或联网。
+在 Windows 或 Mac 上把同一目录里的 `index.html`、`style.css`、`app.js`、`copy.js` 下载到本地，用浏览器打开 `index.html`。从 OneDrive 同步时请等四个文件都下载完成。无需安装、构建或联网。
 
 ## 怎么读
 
